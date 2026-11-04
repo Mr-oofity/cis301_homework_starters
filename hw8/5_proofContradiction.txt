@@ -6,4 +6,8 @@ Use proof by contradiction to prove the following proposition:
 
 The sum of an irrational and a rational number is irrational.
 
+m = irrational
+n = rational
+
+counterpositive: The sum of an irrational and a rational number is rational
 

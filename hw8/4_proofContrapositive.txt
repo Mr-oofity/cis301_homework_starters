@@ -7,4 +7,19 @@ Use the contrapositive to prove the following proposition:
 
 If n is an integer and 3n + 2 is even, then n is even.
 
+contrapositive: If n is an integer and 3n + 2 odd, then n is odd
+
+2i is even
+21 + 1 is odd
+
+n = 2m + 1
+
+3n + 2 = 3(2m + 1) + 2
+       = 6m + 3 + 2
+       = 6m + 5
+       = 6m + 4 + 1 
+       = 2(3m + 2) + 1
+       = 2i + 1 //Despite n being odd, the changed claim becomes true
+
+The counterpositive statement is true, as when n = 2m + 1, the final statement is also od
 

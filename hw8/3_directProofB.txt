@@ -5,3 +5,15 @@
 Use a direct proof to prove the following proposition:
 
 If x and y are even integers and z is an odd integer, then xyz is even.
+
+2i is even
+
+x = 2n
+y = 2m 
+z = 2k + 1
+
+xyz = (2n)(2m)(2k+1)
+    = (4nm)(2k+1)
+    = 8nmk + 4nm
+    = 2(4nmk+2nm)
+    = 2i //Goal
