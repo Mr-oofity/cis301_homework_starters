@@ -3,4 +3,18 @@
 
 Prove that {x : x = 4k + 5, k ∈ Z} = {x : x = 4k + 1, k ∈ Z}
 
+A = {x : x = 4k + 5, k ∈ Z}
+B = {x : x = 4k + 1, k ∈ Z}
+
+
+5 9 13 17 ... 4n+5
+1 5 9 13 17 ... 4n+1
+
+Let x ∈ A 
+x = 4k + 5
+  = (4k + 4) + 1
+  = 4(k+1) + 1
+
+Thus, x = 4(k+1) + 1, which is included inside of B, concluding A = B by A ⊆ B.
+
 

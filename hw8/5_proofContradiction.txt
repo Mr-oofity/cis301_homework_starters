@@ -6,8 +6,21 @@ Use proof by contradiction to prove the following proposition:
 
 The sum of an irrational and a rational number is irrational.
 
-m = irrational
-n = rational
+r = p/q where p and q are integers, and q is not 0
+i = i + r
 
-counterpositive: The sum of an irrational and a rational number is rational
+If we have rational number r and irrational number i, then i+r is irrational
 
+contrapositive: r+i is rational
+
+Since r is rational, r = p/q where p,q are integers and q != 0.
+Since i+r is rational, i+r = a/b where a,b are integers and b != 0.
+
+i = (i+r) - r 
+    = a/b - p/q
+    = (aq-pb) / (bq)
+    = n / m 
+
+    //i, an irrational number, is rational. This is a contradiction
+
+By the contrapositive, i+r must be irrational, as otherwise i is forced to become rational to make the opposite statement true.
