@@ -17,8 +17,23 @@ val numOrig: Z = num
 
 num = num + num
 
+Deduce(
+    1 (numOrig == Old(num)) by Premise,
+    2 (num == Old(num) + Old(num)) by Premise,
+    3 (num == 2*Old(num)) by Algebra*(2),
+    4 (num == 2*numOrig) by Algebra*(1, 3)
+)
+
 assert(num == 2*numOrig)
 
 num = 2*num + 1
+
+Deduce(
+    1 (num == 2*Old(num) + 1) by Premise,
+    2 (Old(num) == numOrig + numOrig) by Premise,
+    3 (Old(num) == 2*numOrig) by Algebra*(2),
+    4 (num == 2*(2*numOrig)+1) by Algebra*(1,3),
+    5 (num == 4*numOrig+1) by Algebra*(4)
+)
 
 assert(num == 4*numOrig + 1)

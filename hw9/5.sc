@@ -16,9 +16,29 @@ var small: Z = 0
 
 if (a < b) {
   small = a
+  Deduce(
+      1 (a < b) by Premise,
+      2 (small == a) by Premise,
+      3 (small <= b) by Algebra*(1, 2),
+      4 (small <= a) by Algebra*(1, 2)
+  )
 } else {
   small = b
+  Deduce(
+      1 (!(a < b)) by Premise,
+      2 (b <= a) by Algebra*(1),
+      3 (small == b) by Premise,
+      4 (small <= a) by Algebra*(2, 3),
+      5 (small <= b) by Algebra*(2, 3)
+  )
 }
+
+Deduce(
+  1 (small <= a) by Premise,
+  2 (small <= b) by Premise,
+  3 (small == a | small == b) by Premise
+
+)
 
 print("small of ", a, " and ", b, " is ", small)
 assert(small <= a)

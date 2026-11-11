@@ -52,14 +52,19 @@ f(2) = f(2-1) + 5
 3) Give a recursive definition of the function Sum(n), where Sum(n) is the sum of the first n positive integers:
 
 
-Sum(1) = 1
-Sum(n) = Sum(n-1)+1, for n > 1
+Sum(0) = 0
+Sum(n) = Sum(n-1)+1, for n > 0
 
 What is Sum(3):
 Sum(3) = Sum(3-1) + 1
        = Sum(2) + 1
        = 2 + 1
        = 3
+
+Sum(2) = Sum(2-1) + 1
+       = Sum(1) + 1
+       = 1 + 1
+       = 2
 
 Sum(2) = Sum(2-1) + 1
        = Sum(1) + 1
@@ -74,8 +79,8 @@ the integer m and the nonnegative integer n:
 
 Product(m, n) = m * n
 
-Product(m, 1) = m
-Product(m, n) = Product(m, n-1) + m, where n > 1
+Product(m, 0) = 0
+Product(m, n) = Product(m, n-1) + m, where n > 0
 
 What is Product(m, 3):
 Product(m, 3) = Product(m, 3-1) + m
