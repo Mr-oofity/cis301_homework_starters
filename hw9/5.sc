@@ -37,7 +37,6 @@ Deduce(
   1 (small <= a) by Premise,
   2 (small <= b) by Premise,
   3 (small == a | small == b) by Premise
-
 )
 
 print("small of ", a, " and ", b, " is ", small)

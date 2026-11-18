@@ -30,13 +30,52 @@ def sumUp(n: Z): Z = {
 
   if (n == 1)  {
     answer = 1
-
+    Deduce(
+      1 (n == 1) by Premise,
+      2 (answer == 1) by Premise,
+      3 (answer == 1*(1+1)/2) by Algebra*(2),
+      4 (answer == n*(n+1)/2) by Algebra*(1, 3)
+    )
+    
   } else {
+
+    Deduce(
+      1 (!(n == 1)) by Premise,
+      2 (n >= 1) by Premise,
+      3 (n > 1) by Algebra*(1, 2),
+      4 (n-1 >= 1) by Algebra*(3),
+      5 (2 != 0) by Premise
+    )
 
     answer = sumUp(n-1)
 
+    Deduce(
+      4 (answer == (n-1)*((n-1)+1)/2) by Premise,
+      5 (answer == (n-1)*n/2) by Algebra*(4),
+      6 (answer == (n*n-n)/2) by Algebra*(5),
+    )
+
     answer = answer + n
+
+    Deduce(
+      1 (!(n == 1)) by Premise,
+      2 (n >= 1) by Premise,
+      3 (n > 1) by Algebra*(1, 2),
+
+      6 (Old(answer) == (n*n-n)/2) by Premise,
+
+      7 (answer == Old(answer) + n) by Premise,
+      8 (answer == (n*n-n)/2+n) by Algebra*(6, 7),
+      9 (answer == (n*n-n+2*n)/2) by Algebra*(8),
+      10 (answer == (n*n+n)/2) by Algebra*(9),
+      11 (answer == n*(n+1)/2) by Algebra*(10)
+    )
   }
+
+  Deduce(
+    1 (n >= 1) by Premise,
+    2 (answer == n*(n+1)/2) by Premise
+  )
 
   return answer
 }
@@ -46,11 +85,20 @@ def sumUp(n: Z): Z = {
 var num: Z = 4
 
 Deduce(
-  1  ( 2 != 0 ) by Algebra T //needed for precondition
+  1 ( 2 != 0 ) by Algebra T, //needed for precondition
+  2 (num == 4) by Premise,
+  3 (num >= 1) by Algebra*(2)
 )
 
 val sumTo4: Z = sumUp(num)
 println("The sum from 1 up to 4 is ", sumTo4)
+
+Deduce(
+  1 (sumTo4 == num*(num+1)/2) by Premise,
+  2 (num == 4) by Premise,
+  3 (sumTo4 == 4*(4+1)/2) by Algebra*(1, 2),
+  4 (sumTo4 == 10) by Algebra*(3)
+)
 
 assert(sumTo4 == 10)
 
@@ -58,7 +106,19 @@ assert(sumTo4 == 10)
 
 num = 6
 
+Deduce(
+  1 (num == 6) by Premise,
+  2 (num >= 1) by Algebra*(1)
+)
+
 val sumTo6: Z = sumUp(num)
 println("The sum from 1 up to 6 is ", sumTo6)
+
+Deduce(
+  1 (sumTo6 == num*(num+1)/2) by Premise,
+  2 (num == 6) by Premise,
+  3 (sumTo6 == 6*(6+1)/2) by Algebra*(1, 2),
+  4 (sumTo6 == 21) by Algebra*(3)
+)
 
 assert(sumTo6 == 21)
