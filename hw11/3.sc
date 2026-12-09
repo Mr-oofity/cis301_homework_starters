@@ -12,7 +12,6 @@ def reverseSeq(seq: ZS): Unit = {
   //Write the function contract (including Requires, Modifies, and Ensures)
   //Next, write the loop invariant below
   Contract(
-    Requires(2 != 0),
     Modifies(seq),
     Ensures(
       ∀ (0 until seq.size)(x => (seq(x) == In(seq)(seq.size-x-1))),
@@ -34,7 +33,7 @@ def reverseSeq(seq: ZS): Unit = {
 
         //what I HAVE changed
       ∀ (0 until i)(x => (seq(x) == In(seq)(seq.size-x-1))),
-      ∀ (seq.size-i until seq.size)(x => (seq(seq.size-x-1) == In(seq)(x))),
+      ∀ (seq.size-i until seq.size)(x => (seq(x) == In(seq)(seq.size-x-1))),
 
         //what I HAVEN'T changed
       ∀ (i until seq.size-i)(x => (seq(x) == In(seq)(x))),

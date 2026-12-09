@@ -14,9 +14,9 @@ def isSorted(nums: ZS): B = {
     //Res[B] == F _>: (some statement describing what nums must look like for the function to return false)
   //Next, write the loop invariant below
   Contract(
-    Modifies(nums),
+    Requires(nums.size >= 2),
     Ensures(
-      Res[B] == T __>: !(∃ (0 until nums.size-1)(x => (nums(x) > nums(x+1)))),
+      Res[B] == T __>: ∀ (0 until nums.size-1)(x => (nums(x) <= nums(x+1))),
       Res[B] == F __>: ∃ (0 until nums.size-1)(x => (nums(x) > nums(x+1)))
     )
   )
@@ -33,9 +33,9 @@ def isSorted(nums: ZS): B = {
     Invariant(
       Modifies(sorted, i),
       i >= 0,
-      i <= nums.size,
+      i <= nums.size - 1,
 
-      sorted == true __>: !(∃ (0 until i)(x => (nums(x) > nums(x+1)))),
+      sorted == true __>: ∀ (0 until i)(x => (nums(x) <= nums(x+1))),
       sorted == false __>: ∃ (0 until i)(x => (nums(x) > nums(x+1)))
     )
 
