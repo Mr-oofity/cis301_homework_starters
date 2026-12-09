@@ -13,6 +13,13 @@ def isSorted(nums: ZS): B = {
     //Res[B] == T _>: (some statement describing what nums must look like for the function to return true)
     //Res[B] == F _>: (some statement describing what nums must look like for the function to return false)
   //Next, write the loop invariant below
+  Contract(
+    Modifies(nums),
+    Ensures(
+      Res[B] == T __>: !(∃ (0 until nums.size-1)(x => (nums(x) > nums(x+1)))),
+      Res[B] == F __>: ∃ (0 until nums.size-1)(x => (nums(x) > nums(x+1)))
+    )
+  )
 
   var sorted: B = true
   var i: Z = 0
@@ -23,6 +30,14 @@ def isSorted(nums: ZS): B = {
     //Logika verified
     //HINT: you will want your invariants to look similar to your postconditions, but using "sorted"
       //instead of "Res[B]"
+    Invariant(
+      Modifies(sorted, i),
+      i >= 0,
+      i <= nums.size,
+
+      sorted == true __>: !(∃ (0 until i)(x => (nums(x) > nums(x+1)))),
+      sorted == false __>: ∃ (0 until i)(x => (nums(x) > nums(x+1)))
+    )
 
     if (nums(i) > nums(i+1)) {
       sorted = false

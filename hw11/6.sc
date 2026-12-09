@@ -44,6 +44,15 @@ var curSpeed: Z = 0
 def setSpeed(speed: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
+  Contract(
+    Requires(speed >= 0 & speed <= 5 & (curSpeed + 1 == speed | curSpeed - 1 == speed) & (rotateOn == F | speed >= 3)),
+    Modifies(curSpeed, fanOn),
+    Ensures(
+      curSpeed == speed,
+      fanOn == false __>: speed == 0,
+      fanOn == true __>: speed != 0
+    )
+  )
 
   curSpeed = speed
   if (curSpeed == 0) {
@@ -71,7 +80,14 @@ def turnOn(): Unit = {
 def turnOff(): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(curSpeed < 2),
+    Modifies(curSpeed, fanOn),
+    Ensures(
+      fanOn == F,
+      curSpeed == 0
+    )
+  )
   curSpeed = 0
   fanOn = false
 }
@@ -79,6 +95,11 @@ def turnOff(): Unit = {
 def makeRotate(): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
+  Contract(
+    Requires( rotateOn == F & curSpeed >= 3),
+    Modifies(rotateOn),
+    Ensures( rotateOn == T )
+  )
 
   rotateOn = true
 }
@@ -110,7 +131,7 @@ assert(curSpeed == 2)
 
 //The line below should NOT be verified, as we can't turn off a fan with speed 2
 //comment it out to skip it
-turnOff()
+//turnOff() - successfully failed
 
 
 setSpeed(1)
@@ -128,7 +149,7 @@ assert(curSpeed == 0)
 
 //The line below should NOT be verified, as we can't make an off fan have speed 2
 //comment it out to skip it
-setSpeed(2)
+//setSpeed(2) - Successfully failed
 
 
 setSpeed(1)
@@ -137,7 +158,7 @@ assert(curSpeed == 1)
 
 //The line below should NOT be verified, as we can't jump from speed 1 to 3
 //comment it out to skip it
-setSpeed(3)
+//setSpeed(3) - Successful Fail
 
 
 setSpeed(2)
@@ -148,7 +169,7 @@ assert(curSpeed == 1)
 
 //The line below should NOT be verified, as we can't make a fan rotate at speed 1
 //comment it out to skip it
-makeRotate()
+//makeRotate() - Successful Fail
 
 
 setSpeed(2)
@@ -156,7 +177,7 @@ assert(!rotateOn)
 
 //The line below should NOT be verified, as we can't make a fan rotate at speed 2
 //comment it out to skip it
-makeRotate()
+//makeRotate() - Successful Fail
 
 
 setSpeed(3)
@@ -166,7 +187,7 @@ assert(rotateOn)
 
 //The line below should NOT be verified, as we can't make a rotating fan have speed 2
 //comment it out to skip it
-setSpeed(2)
+//setSpeed(2) - Failed succesffully
 
 
 stopRotate()

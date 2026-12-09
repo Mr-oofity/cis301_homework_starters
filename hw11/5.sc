@@ -51,7 +51,15 @@ def addQuarters(count: Z): Unit = {
 def addDimes(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0),
+    Modifies(dimes, amount, coins),
+    Ensures(
+      dimes == In(dimes) + count,
+      amount == In(amount) + 10*count,
+      coins == In(coins) + count
+    )
+  )
   dimes = dimes + count
   amount = amount + 10*count
   coins = coins + count
@@ -60,7 +68,15 @@ def addDimes(count: Z): Unit = {
 def addNickels(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0),
+    Modifies(nickels, amount, coins),
+    Ensures(
+      nickels == In(nickels) + count,
+      amount == In(amount) + 5*count,
+      coins == In(coins) + count
+    )
+  )
   nickels = nickels + count
   amount = amount + 5*count
   coins = coins + count
@@ -69,7 +85,15 @@ def addNickels(count: Z): Unit = {
 def addPennies(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0),
+    Modifies(pennies, amount, coins),
+    Ensures(
+      pennies == In(pennies) + count,
+      amount == In(amount) + count,
+      coins == In(coins) + count
+    )
+  )
   pennies = pennies + count
   amount = amount + count
   coins = coins + count
@@ -78,7 +102,15 @@ def addPennies(count: Z): Unit = {
 def takeQuarters(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0 & quarters - count >= 0),
+    Modifies(quarters, amount, coins),
+    Ensures(
+      quarters == In(quarters) - count,
+      amount == In(amount) - 25*count,
+      coins == In(coins) - count
+    )
+  )
   quarters = quarters - count
   amount = amount - 25*count
   coins = coins - count
@@ -87,7 +119,15 @@ def takeQuarters(count: Z): Unit = {
 def takeDimes(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0 & dimes - count >= 0),
+    Modifies(dimes, amount, coins),
+    Ensures(
+      dimes == In(dimes) - count,
+      amount == In(amount) - 10*count,
+      coins == In(coins) - count
+    )
+  )
   dimes = dimes - count
   amount = amount - 10*count
   coins = coins - count
@@ -96,7 +136,15 @@ def takeDimes(count: Z): Unit = {
 def takeNickels(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0 & nickels - count >= 0),
+    Modifies(nickels, amount, coins),
+    Ensures(
+      nickels == In(nickels) - count,
+      amount == In(amount) - 5*count,
+      coins == In(coins) - count
+    )
+  )
   nickels = nickels - count
   amount = amount - 5*count
   coins = coins - count
@@ -105,7 +153,15 @@ def takeNickels(count: Z): Unit = {
 def takePennies(count: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
-
+  Contract(
+    Requires(count >= 0 & pennies - count >= 0),
+    Modifies(pennies, amount, coins),
+    Ensures(
+      pennies == In(pennies) - count,
+      amount == In(amount) - count,
+      coins == In(coins) - count
+    )
+  )
   pennies = pennies - count
   amount = amount - count
   coins = coins - count

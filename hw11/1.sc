@@ -9,7 +9,13 @@ def setPos(seq: ZS, pos: Z, newVal: Z): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
   //When you finish, the file should be Logika verified
-
+  Contract(
+    Requires(pos >= 0 && pos < seq.size),
+    Modifies (seq),
+    Ensures(
+      seq ≡ In(seq)(pos ~> newVal)
+    )
+  )
 
   seq(pos) = newVal
 }

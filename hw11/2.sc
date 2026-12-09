@@ -8,13 +8,30 @@ def setToPos(a: ZS): Unit = {
   //YOU DO THIS
   //Write the function contract (including Requires, Modifies, and Ensures)
   //Next, write the loop invariant below
-
+  Contract(
+    //Requires(a.size > 0),
+    Modifies (a),
+    Ensures(∀ (0 until a.size)(x => (a(x) == x)))
+  )
   var pos: Z = 0
   while (pos < a.size) {
     //YOU DO THIS
     //Write the loop invariant block (including Modifies and all invariants needed)
     //When you finish (and have also written the function contract), the file should be
     //Logika verified
+    Invariant(
+      Modifies(a, pos),
+      pos >= 0,
+      pos <= a.size,
+
+      a.size == In(a).size,
+
+        //what I HAVE changed
+      ∀ (0 until pos)(x => (a(x) == x)),
+
+        //what I HAVEN'T changed
+      ∀ (pos until a.size)(x => (a(x) == In(a)(x)))
+    )
 
     a(pos) = pos
     pos = pos + 1
